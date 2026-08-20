@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="-1">
+  <title>Logout</title>
+  <link rel="stylesheet" href="assets/css/nova.css">
+</head>
+<body>
+  <main class="center-page">
+    <section class="single-card">
+      <div class="logo">✓</div>
+      <h1>Anda sudah logout</h1>
+      <p>Koneksi internet telah dihentikan. Berikut ringkasan penggunaan terakhir Anda.</p>
+      <div class="security-ticker compact" role="marquee" aria-label="Peringatan keamanan">
+        <div class="ticker-track">
+            <span>⚠️ Dilarang keras menggunakan jaringan untuk judol, penipuan, scam, phishing, spam, atau aktivitas ilegal. Jika mencoba = BANNED.</span>
+            <span>⚠️ Dilarang keras menggunakan jaringan untuk judol, penipuan, scam, phishing, spam, atau aktivitas ilegal. Jika mencoba = BANNED.</span>
+        </div>
+      </div>
+      <div class="info-card text-left">
+        <div class="info-list">
+          <div class="info-row"><span>User</span><span>$(username)</span></div>
+          <div class="info-row"><span>IP Address</span><span>$(ip)</span></div>
+          <div class="info-row"><span>Waktu Online</span><span>$(uptime)</span></div>
+          <div class="info-row"><span>Download</span><span>$(bytes-out-nice)</span></div>
+          <div class="info-row"><span>Upload</span><span>$(bytes-in-nice)</span></div>
+        </div>
+      </div>
+      <div class="stack">
+        <a class="primary-btn" href="$(link-login)">Login Kembali</a>
+      </div>
+      <div class="footer-note"> SSN Medan • © 2026 All Rights Reserved</div>
+    </section>
+  </main>
+</body>
+</html>

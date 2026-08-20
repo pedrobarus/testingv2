@@ -1,0 +1,15 @@
+internal-error = Terjadi kesalahan internal ($(error-orig))
+config-error = Terjadi kesalahan konfigurasi ($(error-orig))
+not-logged-in = Anda belum login (IP $(ip))
+ippool-empty = Alamat IP sedang penuh, silakan coba lagi nanti
+shutting-down = Layanan hotspot sedang ditutup sementara
+user-session-limit = Akun atau voucher $(username) sedang aktif di perangkat lain
+license-session-limit = Batas sesi hotspot tercapai ($(error-orig))
+wrong-mac-username = Username $(username) tidak sesuai dengan perangkat ini
+chap-missing = Browser tidak mengirim respon login, aktifkan JavaScript lalu coba lagi
+invalid-username = Username, password, atau kode voucher tidak sesuai
+invalid-mac = Akun $(username) tidak diizinkan login dari perangkat ini
+uptime-limit = Masa aktif akun atau voucher sudah habis
+traffic-limit = Kuota akun atau voucher sudah habis
+radius-timeout = Server autentikasi tidak merespon, coba lagi beberapa saat
+radius-reply = $(error-orig)

@@ -1,0 +1,15 @@
+internal-error = internal error ($(error-orig))
+config-error = configuration error ($(error-orig))
+not-logged-in = you are not logged in (ip $(ip))
+ippool-empty = cannot assign ip address, no free address available
+shutting-down = hotspot service is shutting down
+user-session-limit = no more sessions are allowed for user $(username)
+license-session-limit = session limit reached ($(error-orig))
+wrong-mac-username = invalid username ($(username)): this device is not allowed
+chap-missing = browser did not send challenge response, enable JavaScript and try again
+invalid-username = invalid username, password, or voucher code
+invalid-mac = user $(username) is not allowed to log in from this device
+uptime-limit = uptime limit reached
+traffic-limit = traffic limit reached
+radius-timeout = authentication server is not responding, please try again
+radius-reply = $(error-orig)

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="-1">
+  <title>SSN.MDN.ID - Login</title>
+  <link rel="stylesheet" href="assets/css/nova.css">
+  $(if chap-id)
+  <script src="md5.js"></script>
+  <script>
+    function chapLogin(form){
+      form.password.value = hexMD5('$(chap-id)' + form.password.value + '$(chap-challenge)');
+      return true;
+    }
+  </script>
+  $(endif)
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="brand">
+          <div class="logo">T</div>
+          <div>
+            <div class="brand-title">Tel-Guest</div>
+            <div class="brand-subtitle">Portal akses internet cepat dan aman</div>
+          </div>
+        </div>
+        <div class="badge"><span class="badge-dot"></span> Jaringan aktif dan siap digunakan</div>
+        <div class="security-ticker" role="marquee" aria-label="Peringatan keamanan">
+          <div class="ticker-track">
+            <span>⚠️ Dilarang keras menggunakan jaringan untuk judol, penipuan, scam, phishing, spam, atau aktivitas ilegal. Jika mencoba = BANNED.</span>
+            <span>⚠️ Dilarang keras menggunakan jaringan untuk judol, penipuan, scam, phishing, spam, atau aktivitas ilegal. Jika mencoba = BANNED.</span>
+          </div>
+        </div>
+        <h1>Selamat datang di layanan Hotspot SSN MDN</h1>
+        <p class="lead">Nikmati akses internet melalui login Member, Voucher, atau Trial. Layanan ini sepenuhnya gratis, ya!. Jika menemukan oknum yang menjual/menawarkan akses login hotspot mengatasnamakan SSN MDN atau Sumatera Solution Network, mohon bantuannya untuk lapor ke CCare via Telegram @CCare_SSN</p>
+        <div class="feature-grid">
+          <div class="feature"><div class="feature-icon">⚡</div><strong>Speed</strong><span>Internet Stabil dan Cepat</span></div>
+          <div class="feature"><div class="feature-icon">🛠️</div><strong>Support</strong><span>NOC 24/7</span></div>
+          <div class="feature"><div class="feature-icon">⚠️</div><strong>Information</strong><span>Akses Login tidak diperjualbelikan</span></div>
+          <div class="feature"><div class="feature-icon">🔐</div><strong>Member & Trial</strong><span>Tersedia login member serta menu trial jika diaktifkan admin.</span></div>
+          <div class="feature"><div class="feature-icon">☎️</div><strong>Customer Care</strong><span>Contact CCare via Telegram : @CCare_SSN</span></div>
+          <div class="feature"><div class="feature-icon">🛡️</div><strong>Security</strong><span>Browsing aman dengan sistem perlindungan anti judol, scam, phising dan aktivitas ilegal lainnya yang terintegrasi oleh AI 🧠🤖</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="login-card">
+        <div class="topbar">
+          <div>
+            <div class="topbar-title">Login Internet</div>
+            <div class="topbar-desc">Pilih login Voucher, Member, atau Trial.</div>
+          </div>
+          <button class="theme-btn" type="button" id="themeToggle" aria-label="Ganti tema">◐</button>
+        </div>
+
+<!-- MULAI: Kode Running Text Tambahan -->
+        <div class="security-ticker" role="marquee" aria-label="Peringatan keamanan" style="margin-top: 15px; margin-bottom: 5px;">
+          <div class="ticker-track">
+            <span>⚠️ Dilarang keras menggunakan jaringan untuk judol, penipuan, scam, phishing, spam, atau aktivitas ilegal. Jika mencoba = BANNED.</span>
+            <span>⚠️ Dilarang keras menggunakan jaringan untuk judol, penipuan, scam, phishing, spam, atau aktivitas ilegal. Jika mencoba = BANNED.</span>
+          </div>
+        </div>
+<!-- AKHIR: Kode Running Text Tambahan -->
+
+        <div class="tabs tabs-3" role="tablist" aria-label="Metode login">
+          <button class="tab-btn active" type="button" data-tab-target="voucherPanel">Voucher</button>
+          <button class="tab-btn" type="button" data-tab-target="memberPanel">Member</button>
+          <button class="tab-btn" type="button" data-tab-target="trialPanel">Trial</button>
+        </div>
+
+        <div id="voucherPanel" class="tab-panel active">
+          <div class="notice">Masukkan kode voucher yang sudah Anda miliki.</div>
+          <form name="voucherLogin" action="$(link-login-only)" method="post" autocomplete="off" $(if chap-id) onsubmit="setVoucherPassword(this); return chapLogin(this);" $(else) onsubmit="setVoucherPassword(this); return true;" $(endif)>
+            <input type="hidden" name="dst" value="$(link-orig)">
+            <input type="hidden" name="popup" value="true">
+            <input type="hidden" name="password" value="">
+            <div class="form-group">
+              <label for="voucherCode">Kode Voucher</label>
+              <input class="input" id="voucherCode" name="username" type="text" placeholder="Contoh: AbCDw32S" required autofocus>
+            </div>
+            <button class="primary-btn" type="submit">Masuk dengan Voucher</button>
+            <span class="error-text">$(if error)$(error)$(endif)</span>
+          </form>
+          <div class="trial-warning">📣 Kecepatan dan FUP bergantung pada kode voucher yang digunakan.</div>
+        </div>
+        
+        <div id="memberPanel" class="tab-panel">
+          <div class="notice">Login member menggunakan username dan password akun yang sudah didaftarkan.</div>
+          <form name="memberLogin" action="$(link-login-only)" method="post" autocomplete="off" $(if chap-id) onsubmit="return chapLogin(this);" $(endif)>
+            <input type="hidden" name="dst" value="$(link-orig)">
+            <input type="hidden" name="popup" value="true">
+            <div class="form-group">
+              <label for="memberUser">Username Member</label>
+              <input class="input" id="memberUser" name="username" type="text" placeholder="Masukkan username" required>
+            </div>
+            <div class="form-group">
+              <label for="memberPass">Password</label>
+              <input class="input" id="memberPass" name="password" type="password" placeholder="Masukkan password" required>
+              <!-- MULAI: Checkbox Tampilkan Password -->
+              <div style="display: flex; align-items: center; margin-top: 8px;">
+                <input type="checkbox" id="showPass" style="margin-right: 8px; cursor: pointer; width: auto; height: auto;">
+                <label for="showPass" style="font-size: 13px; font-weight: normal; margin: 0; cursor: pointer;"><b>Tampilkan Password</b></label>
+              </div>
+              <!-- AKHIR: Checkbox Tampilkan Password -->
+            </div>
+            <button class="primary-btn" type="submit">Masuk sebagai Member</button>
+            <span class="error-text">$(if error)$(error)$(endif)</span>
+          </form>
+          <div class="trial-warning">📣 Kecepatan dan FUP bergantung pada nama pengguna yang digunakan pada saat login.</div>
+        </div>
+        
+        <div id="trialPanel" class="tab-panel">
+          <div class="notice">Gunakan menu Trial untuk mencoba akses internet sementara tanpa voucher/member. Fitur ini hanya aktif jika admin mengaktifkan Trial di Radius</div>
+          $(if trial == 'yes')
+          <a class="primary-btn trial-btn" href="$(link-login-only)?dst=$(link-orig-esc)&username=T-$(mac-esc)">Masuk dengan Trial</a>
+          <div class="trial-note">Akses trial mengikuti durasi dan batasan yang diatur oleh admin jaringan.</div>
+          $(endif)
+          <div class="trial-warning">Jika tombol Trial tidak muncul atau gagal login, berarti akses trial belum tersedia / sedang dinonaktifkan.</div>
+          <div class="trial-warning">📣 Speed UpTo 20 Mbps ; FUP : 5GB</div>
+        </div>
+        
+        <div class="quick-links">
+          <a class="link-card" href="bantuan.html">Bantuan Login</a>
+          <a class="link-card" href="daftar_member.html">Info Member</a>
+        </div>
+      </div>
+      <div class="footer-note"> SSN Medan • © 2026 All Rights Reserved</div>
+    </section>
+  </main>
+  <script src="assets/js/nova.js"></script>
+  <!-- MULAI: Script untuk melihat password -->
+  <script>
+    document.getElementById('showPass').addEventListener('change', function() {
+      var passInput = document.getElementById('memberPass');
+      if (this.checked) {
+        passInput.type = 'text'; 
+      } else {
+        passInput.type = 'password'; 
+      }
+    });
+  </script>
+  <!-- AKHIR: Script untuk melihat password -->
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="2; url=$(link-orig)">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="-1">
+  <title>Redirect</title>
+  <link rel="stylesheet" href="assets/css/nova.css">
+  <script>
+    var popup = '';
+    function openOrig(){ if(window.focus && popup) popup.focus(); location.href = unescape('$(link-orig-esc)'); }
+    function openAd(){ location.href = unescape('$(link-redirect-esc)'); }
+    function openAdvert(){
+      if(window.name != 'hotspot_advert'){
+        popup = open('$(link-redirect)', 'hotspot_advert', '');
+        setTimeout(openOrig, 1000); return;
+      }
+      setTimeout(openAd, 1000);
+    }
+  </script>
+</head>
+<body onload="openAdvert()"><main class="center-page"><section class="single-card"><div class="logo">→</div><h1>Mengalihkan</h1><p>Jika tidak otomatis, buka <a href="$(link-redirect)" target="hotspot_advert">halaman ini</a>.</p></section></main></body>
+</html>
